@@ -1,0 +1,9 @@
+{
+  "name": "claude-kit-agent-mail",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "mqtt": "5.17.0"
+  }
+}

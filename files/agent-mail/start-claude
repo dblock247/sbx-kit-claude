@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+
+if [[ ${CLAUDE_MQTT_ENABLE:-} != 1 ]]; then
+    exec claude "$@"
+fi
+: "${CLAUDE_MQTT_BROKER_URL:?Set CLAUDE_MQTT_BROKER_URL to enable agent-mail}"
+mail_dir=$(dirname -- "${BASH_SOURCE[0]}")
+run_dir=$(mktemp -d /tmp/claude-agent-mail.XXXXXX)
+export CLAUDE_AGENT_MAIL_SOCKET="$run_dir/mail.sock"
+# The listener follows the PID of this launcher, which exec preserves.
+node "$mail_dir/listener.ts" "$$" </dev/null &
+# Only the listener needs the broker login; don't pass it to Claude's shell.
+unset CLAUDE_MQTT_USERNAME CLAUDE_MQTT_PASSWORD
+exec claude "$@"

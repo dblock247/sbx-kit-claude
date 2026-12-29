@@ -1,0 +1,7 @@
+# Limit the root build context to kit inputs, not local sandbox configuration.
+*
+!claude.yaml
+!claude.dockerfile
+!context.md
+!files/
+!files/**
