@@ -14,6 +14,10 @@ args:
 provides: ["claude@${{ kit.args.version }}"]
 capabilities:
   - type: com.docker.sandbox/sbx@1
+  - type: com.docker.sandbox/volume@1
+    config:
+      path: /home/agent/.chrome-profile
+      mode: "0700"
   - type: com.docker.sandbox/network-policy@1
     config:
       runtime:
@@ -26,6 +30,7 @@ capabilities:
           - github.com
           - api.github.com
           - raw.githubusercontent.com
+          - codeload.github.com # Neovim Tree-sitter grammar archives
           - builds.dotnet.microsoft.com
           - dot.net
           - aka.ms

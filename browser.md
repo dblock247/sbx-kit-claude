@@ -57,10 +57,15 @@ const { chromium } = require('playwright');
 JS
 ```
 
-The browser profile lives at `/home/agent/.chrome-profile`. It stays in the
-sandbox filesystem: it survives stopping and restarting the same sandbox, but
-starts empty when the sandbox is recreated. The profile contains the signed-in
-session: only use it with trusted agents and sandbox processes, and don't copy it into the
-workspace or share it across operators. Anyone who can reach noVNC or CDP can control
-that session. CDP stays on sandbox loopback; the noVNC tunnel listens only on
-host loopback while you run it.
+The browser profile lives on a sandbox-owned retained volume at
+`/home/agent/.chrome-profile`. It survives stop/start and deletion followed by
+recreation under the same sandbox name and owner. A fresh volume starts empty;
+it does not copy a profile from an older sandbox's filesystem.
+
+The volume retains cookies and signed-in sessions. A new sandbox name starts
+with a clean profile but leaves the old volume intact. To erase the retained
+browser data, explicitly remove the old volume. Only use the profile with
+trusted agents and sandbox processes; don't copy it into the workspace or
+share it across operators. Anyone who can reach noVNC or CDP can control that
+session. CDP stays on sandbox loopback; the noVNC tunnel listens only on host
+loopback while you run it.

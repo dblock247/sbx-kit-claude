@@ -4,7 +4,7 @@ name: kit-claude
 agent: sbx-pi
 
 kits:
-  - docker.io/dblock247/sbx-pi:latest
+  - docker.io/dblock247/sbx-pi:v0.1.0-alpha.3
 
 workspace: .
 additionalWorkspaces:
